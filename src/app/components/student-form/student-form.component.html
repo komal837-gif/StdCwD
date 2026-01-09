@@ -1,0 +1,47 @@
+
+
+<div class="card">
+    <div class="card-body">
+        <form #stdForm="ngForm" (ngSubmit)="onStdAdd()">
+            <div class="form-group">
+                <label for="fname">Fname</label>
+                <input #fname="ngModel" pattern="[A-Za-z]+" required ngModel name="fname" type="text" class="form-control">
+                <strong class="text-danger" *ngIf="fname.touched && fname.hasError('required')">
+                    fname is a required field..!!
+                </strong>
+                <strong class="text-danger" *ngIf="fname.dirty && fname.hasError('pattern')">
+                    userName should have only alphabet..!!
+                </strong>
+            </div>
+            <div class="form-group">
+                <label for="lname">Lname</label>
+                <input #lname="ngModel" ngModel required pattern="[A-Za-z]+" name="lname" type="text" class="form-control">
+                 <strong class="text-danger" *ngIf="lname.touched && lname.hasError('required')">
+                    lname is a required field..!!
+                </strong>
+                <strong class="text-danger" *ngIf="lname.dirty && lname.hasError('pattern')">
+                    userName should have only alphabet..!!
+                </strong>
+            </div>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input #email="ngModel"  ngModel pattern="^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$" required name="email" type="text" class="form-control">
+                <strong class="text-danger" *ngIf="email.touched && email.hasError('required')">
+                    email is a required field..!!
+                </strong>
+                 <strong class="text-danger" *ngIf="email.dirty && email.hasError('pattern')">
+                    plzz enter valid email..!!
+                </strong>
+            </div>
+            <div class="form-group">
+                <label for="contact">Contact</label>
+                <input #contact="ngModel" required ngModel name="contact" type="text" class="form-control">
+                <strong class="text-danger" *ngIf="contact.touched && contact.hasError('required')">
+                    contact is a required field..!!
+                </strong>
+            </div>
+            <button type="submit" class="btn btn-block" mat-raised-button color="primary">Add Student</button>
+        </form>
+        
+    </div>
+</div>
